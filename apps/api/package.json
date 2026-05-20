@@ -1,0 +1,17 @@
+{
+  "name": "@airport/api",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "start": "node dist/server.js"
+  },
+  "dependencies": {
+    "@airport/core": "workspace:*",
+    "@airport/shared": "workspace:*",
+    "fastify": "^5.8.5",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "tsx": "^4.22.3"
+  }
+}

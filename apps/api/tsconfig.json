@@ -1,0 +1,15 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "rootDir": "src",
+    "outDir": "dist",
+    "paths": {
+      "@airport/core": ["../../packages/core/src"],
+      "@airport/core/*": ["../../packages/core/src/*"],
+      "@airport/shared": ["../../packages/shared/src"],
+      "@airport/shared/*": ["../../packages/shared/src/*"]
+    }
+  },
+  "include": ["src"]
+}

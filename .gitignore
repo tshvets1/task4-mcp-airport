@@ -1,0 +1,79 @@
+# .gitignore — pnpm monorepo (Node, TypeScript, Prisma, VS Code, vitest)
+# Generated to ignore common build artifacts, caches and secrets
+
+# Node
+node_modules/
+
+# pnpm
+.pnpm-store/
+.pnpm-debug.log*
+pnpm-debug.log*
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+
+# Lockfiles for other package managers (we use pnpm)
+package-lock.json
+yarn.lock
+
+# Build output
+dist/
+build/
+out/
+lib/
+release/
+storybook-static/
+
+# Test coverage and reports
+coverage/
+.nyc_output/
+lcov-report/
+test-results/
+.vitest/
+
+# Caches
+.cache/
+node_modules/.cache/
+**/.cache/
+.vite/
+.parcel-cache/
+.eslintcache
+
+# TypeScript
+*.tsbuildinfo
+
+# VS Code
+.vscode/
+!.vscode/extensions.json
+
+# IDEs
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Environment and secret files
+.env
+.env.*.local
+.env.local
+prisma/.env
+# Backups of env files
+.env.bak
+*.env.bak
+
+# Local database files
+*.sqlite
+*.db
+
+# Misc
+node_repl_history
+.pnp/
+.bundle/

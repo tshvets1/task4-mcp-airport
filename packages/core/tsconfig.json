@@ -1,0 +1,15 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "dist",
+    "baseUrl": ".",
+    "rootDir": "..",
+    "paths": {
+      "@airport/shared": ["../shared/src"],
+      "@airport/shared/*": ["../shared/src/*"]
+    },
+    "composite": false,
+    "tsBuildInfoFile": "node_modules/.cache/tsbuildinfo"
+  },
+  "include": ["src"]
+}
