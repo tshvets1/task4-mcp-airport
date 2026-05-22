@@ -16,7 +16,7 @@ export function createFlight(
 
     priority: "MEDIUM",
 
-    operationType: "TAKEOFF",
+    operationType: "DEPARTURE",
 
     status: "QUEUED",
 

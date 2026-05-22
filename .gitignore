@@ -1,4 +1,4 @@
-# .gitignore — pnpm monorepo (Node, TypeScript, Prisma, VS Code, vitest)
+# .gitignore — pnpm monorepo (Node, TypeScript, VS Code, vitest)
 # Generated to ignore common build artifacts, caches and secrets
 
 # Node
@@ -61,10 +61,8 @@ Thumbs.db
 desktop.ini
 
 # Environment and secret files
-.env
 .env.*.local
 .env.local
-prisma/.env
 # Backups of env files
 .env.bak
 *.env.bak

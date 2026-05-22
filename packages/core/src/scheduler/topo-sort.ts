@@ -21,7 +21,13 @@ export function topoSortFlights(
 
   for (const flight of flights) {
     for (const dependencyId of flight.dependencies) {
-      graph.get(dependencyId)?.push(flight.id)
+      // Only add edges for dependencies that exist in the current flight set.
+      // If a dependency refers to a cancelled/absent flight, treat it as non-blocking.
+      if (!graph.has(dependencyId)) {
+        continue
+      }
+
+      graph.get(dependencyId)!.push(flight.id)
 
       inDegree.set(
         flight.id,

@@ -1,7 +1,7 @@
-import { prisma } from "../lib/prisma"
+import { db } from "../lib/db"
 
 export async function getActiveFlights() {
-  return prisma.flight.findMany({
+  return db.flight.findMany({
     where: {
       status: {
         not: "CANCELLED",
@@ -15,7 +15,7 @@ export async function getActiveFlights() {
 }
 
 export async function clearScheduleAssignments() {
-  return prisma.flight.updateMany({
+  return db.flight.updateMany({
     data: {
       scheduledStart: null,
 
@@ -52,7 +52,7 @@ export async function persistAssignments(
   }[],
 ) {
   for (const assignment of assignments) {
-    await prisma.flight.update({
+    await db.flight.update({
       where: {
         id: assignment.flightId,
       },
@@ -86,7 +86,7 @@ export async function persistUnscheduled(
   }[],
 ) {
   for (const item of unscheduled) {
-    await prisma.flight.update({
+    await db.flight.update({
       where: {
         id: item.flightId,
       },

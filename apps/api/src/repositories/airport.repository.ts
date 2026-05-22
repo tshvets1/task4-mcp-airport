@@ -1,7 +1,7 @@
-import { prisma } from "../lib/prisma"
+import { db } from "../lib/db"
 
 export async function getRunways() {
-  return prisma.runway.findMany({
+  return db.runway.findMany({
     where: {
       active: true,
     },
@@ -9,7 +9,7 @@ export async function getRunways() {
 }
 
 export async function getGates() {
-  return prisma.gate.findMany({
+  return db.gate.findMany({
     where: {
       active: true,
     },
@@ -19,7 +19,7 @@ export async function getGates() {
 export async function updateAirportState(
   version: number,
 ) {
-  return prisma.airportState.updateMany(
+  return db.airportState.updateMany(
     {
       data: {
         currentScheduleVersion:
@@ -36,7 +36,7 @@ export async function updateAirportState(
 }
 
 export async function resetAirportState() {
-  return prisma.airportState.updateMany(
+  return db.airportState.updateMany(
     {
       data: {
         currentScheduleVersion: 0,
@@ -48,4 +48,10 @@ export async function resetAirportState() {
       },
     },
   )
+}
+
+export async function getAirportState() {
+  const list = await (db as any).airportState.findMany()
+
+  return list && list.length > 0 ? list[0] : null
 }

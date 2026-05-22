@@ -10,8 +10,8 @@ const findMany = vi.fn()
 const flightDeleteMany = vi.fn()
 const flightDependencyDeleteMany = vi.fn()
 
-vi.mock("../../../../../apps/api/src/lib/prisma", () => ({
-  prisma: {
+vi.mock("../../../../../apps/api/src/lib/db", () => ({
+  db: {
     flight: {
       findMany,
       deleteMany: flightDeleteMany,
@@ -38,14 +38,15 @@ describe("airport.service", () => {
   })
 
   it("getAirportStatus counts flights correctly", async () => {
+    // DB returns DEPARTURE/ARRIVAL
     findMany.mockResolvedValue([
-      { status: "QUEUED", operationType: "TAKEOFF" },
+      { status: "QUEUED", operationType: "DEPARTURE" },
 
-      { status: "SCHEDULED", operationType: "LANDING" },
+      { status: "SCHEDULED", operationType: "ARRIVAL" },
 
-      { status: "UNSCHEDULED", operationType: "TAKEOFF" },
+      { status: "UNSCHEDULED", operationType: "DEPARTURE" },
 
-      { status: "CANCELLED", operationType: "LANDING" },
+      { status: "CANCELLED", operationType: "ARRIVAL" },
     ])
 
     const { getAirportStatus } = await import(

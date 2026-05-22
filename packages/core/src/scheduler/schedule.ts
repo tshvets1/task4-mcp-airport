@@ -69,9 +69,17 @@ export function generateSchedule(
       )
       .filter(Boolean) as SchedulerFlight[]
 
+  // Remove dependencies that refer to flights not present in the active
+  // flight set (for example, cancelled flights). This prevents downstream
+  // allocation logic from treating missing dependencies as blocking.
+  const sanitizedOrderedFlights = orderedFlights.map((f) => ({
+    ...f,
+    dependencies: (f.dependencies || []).filter((d) => flightMap.has(d)),
+  }))
+
   const allocationResult =
     allocateFlights(
-      orderedFlights,
+      sanitizedOrderedFlights,
       input,
     )
 

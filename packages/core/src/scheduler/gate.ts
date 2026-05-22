@@ -4,6 +4,10 @@ import { overlaps } from "../utils/time"
 
 import { GateAllocation } from "./allocation-types"
 
+export type GateAvailability =
+  | { available: true }
+  | { available: false; reason: string }
+
 export function isGateAvailable(
   gate: SchedulerGate,
 
@@ -14,24 +18,20 @@ export function isGateAvailable(
   turnaroundMinutes: number,
 
   allocations: GateAllocation[],
-): boolean {
+): GateAvailability {
   if (!gate.active) {
-    return false
+    return { available: false, reason: "Gate inactive" }
   }
 
-  const gateAllocations =
-    allocations.filter(
-      (a) => a.gateId === gate.id,
-    )
+  const gateAllocations = allocations.filter(
+    (a) => a.gateId === gate.id,
+  )
 
   for (const allocation of gateAllocations) {
-    const bufferedEnd =
-      new Date(
-        allocation.end.getTime() +
-          turnaroundMinutes *
-            60 *
-            1000,
-      )
+    const bufferedEnd = new Date(
+      allocation.end.getTime() +
+        turnaroundMinutes * 60 * 1000,
+    )
 
     if (
       overlaps(
@@ -41,9 +41,12 @@ export function isGateAvailable(
         bufferedEnd,
       )
     ) {
-      return false
+      return {
+        available: false,
+        reason: `Time conflict with flight ${allocation.flightId} until ${bufferedEnd.toISOString()}`,
+      }
     }
   }
 
-  return true
+  return { available: true }
 }

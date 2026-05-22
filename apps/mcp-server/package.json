@@ -1,0 +1,31 @@
+{
+  "name": "@airport/mcp-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "start": "node dist/server.js",
+    "build": "tsc -p ."
+  },
+  "dependencies": {
+    "fastify": "^5.8.5",
+    "zod": "^4.4.3",
+    "axios": "^1.4.0",
+    "@cfworker/json-schema": "^4.1.1",
+    "@modelcontextprotocol/server": "latest",
+    "@modelcontextprotocol/node": "latest",
+    "@modelcontextprotocol/express": "latest",
+    "express": "latest",
+    "cors": "latest",
+    "@airport/shared": "workspace:*",
+    "@airport/core": "workspace:*"
+  },
+  "devDependencies": {
+    "tsx": "^4.22.3",
+    "typescript": "^5.5.0",
+    "@types/node": "latest",
+    "@types/express": "latest",
+    "@types/cors": "latest"
+  }
+}

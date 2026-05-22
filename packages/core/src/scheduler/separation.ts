@@ -7,17 +7,11 @@ export function getRequiredSeparation(
   b: OperationType,
   config: SchedulerConfig,
 ): number {
-  if (
-    a === "TAKEOFF" &&
-    b === "TAKEOFF"
-  ) {
+  if (a === "DEPARTURE" && b === "DEPARTURE") {
     return config.takeoffSeparationMinutes
   }
 
-  if (
-    a === "LANDING" &&
-    b === "LANDING"
-  ) {
+  if (a === "ARRIVAL" && b === "ARRIVAL") {
     return config.landingSeparationMinutes
   }
 

@@ -4,8 +4,9 @@ export type FlightPriority =
   | "LOW"
 
 export type OperationType =
-  | "TAKEOFF"
-  | "LANDING"
+  // DB-backed enum values
+  | "DEPARTURE"
+  | "ARRIVAL"
 
 export type FlightStatus =
   | "QUEUED"
@@ -24,13 +25,25 @@ export interface SchedulerFlight {
 
   status: FlightStatus
 
-  requiredRunwayLength: number
+  // May be null in DB when not specified
+  requiredRunwayLength: number | null
 
   operationDurationMinutes: number
 
   createdAt: Date
 
   dependencies: string[]
+  
+  // Optional scheduling fields (populated after schedule generation)
+  scheduledStart?: Date | null
+
+  scheduledEnd?: Date | null
+
+  assignedRunwayId?: string | null
+
+  assignedGateId?: string | null
+
+  unscheduledReason?: string | null
 }
 
 export interface SchedulerRunway {

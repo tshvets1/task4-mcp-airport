@@ -6,7 +6,7 @@ import {
   vi,
 } from "vitest"
 
-// Mocks for Prisma used by the API
+// Mocks for the API's in-memory datastore
 const create = vi.fn()
 const update = vi.fn()
 const findMany = vi.fn()
@@ -14,9 +14,9 @@ const flightDeleteMany = vi.fn()
 const flightDependencyDeleteMany = vi.fn()
 
 vi.mock(
-  "../../../../apps/api/src/lib/prisma",
+  "../../../../apps/api/src/lib/db",
   () => ({
-    prisma: {
+    db: {
       flight: {
         create,
         update,
@@ -78,7 +78,7 @@ describe("API integration tests (mocked DB)", () => {
       payload: {
         flightNumber: "SU100",
         priority: "HIGH",
-        operationType: "TAKEOFF",
+        operationType: "DEPARTURE",
         requiredRunwayLength: 2000,
         operationDurationMinutes: 10,
         dependencies: ["x"],
@@ -111,7 +111,7 @@ describe("API integration tests (mocked DB)", () => {
       payload: {
         flightNumber: "SU100",
         priority: "HIGH",
-        operationType: "TAKEOFF",
+        operationType: "DEPARTURE",
         requiredRunwayLength: 2000,
         operationDurationMinutes: 10,
         dependencies: [],
@@ -205,11 +205,12 @@ describe("API integration tests (mocked DB)", () => {
   })
 
   it("GET /airport/status returns counts", async () => {
+    // Return DB enum values (DEPARTURE/ARRIVAL)
     findMany.mockResolvedValue([
-      { status: "QUEUED", operationType: "TAKEOFF" },
-      { status: "SCHEDULED", operationType: "LANDING" },
-      { status: "UNSCHEDULED", operationType: "TAKEOFF" },
-      { status: "CANCELLED", operationType: "LANDING" },
+      { status: "QUEUED", operationType: "DEPARTURE" },
+      { status: "SCHEDULED", operationType: "ARRIVAL" },
+      { status: "UNSCHEDULED", operationType: "DEPARTURE" },
+      { status: "CANCELLED", operationType: "ARRIVAL" },
     ])
 
     const { buildApp } = await import(

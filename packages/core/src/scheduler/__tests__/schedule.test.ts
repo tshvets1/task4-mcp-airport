@@ -69,7 +69,7 @@ describe("scheduler", () => {
 
           priority: "HIGH",
 
-          operationType: "TAKEOFF",
+          operationType: "DEPARTURE",
 
           status: "QUEUED",
 
