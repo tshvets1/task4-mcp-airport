@@ -23,7 +23,6 @@ yarn.lock
 dist/
 build/
 out/
-lib/
 release/
 storybook-static/
 
